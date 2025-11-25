@@ -225,6 +225,11 @@ export function activate(context: vscode.ExtensionContext) {
       // deprecation warning
       vscode.window.showWarningMessage("Your version of usbipd is will not be supported in future release. Please upgrade to version 4.0.0 or greater.");
     }
+  }).catch((error) => {
+    console.error("Error checking USBIPD version:", error);
+    // Set defaults if version check fails
+    context.globalState.update("uspipdAttachArgs", "attach --wsl");
+    context.globalState.update("uspipdDetachArgs", "detach");
   });
 
   checkAttachedDevices().then((attachedDevices) => {
@@ -234,6 +239,8 @@ export function activate(context: vscode.ExtensionContext) {
       }
       detachBarItem.show();
     }
+  }).catch((error) => {
+    console.error("Error checking attached devices:", error);
   });
 
   let cmdAttach = vscode.commands.registerCommand(
@@ -328,6 +335,8 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(cmdAttach);
   context.subscriptions.push(cmdDetach);
   context.subscriptions.push(cmdSetHost);
+  context.subscriptions.push(attachBarItem);
+  context.subscriptions.push(detachBarItem);
 }
 
 /**
