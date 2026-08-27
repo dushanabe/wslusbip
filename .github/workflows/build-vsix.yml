@@ -1,0 +1,42 @@
+name: Build VSIX
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile tests
+        run: npm run compile-tests
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Package VSIX
+        run: npm run package:vsix -- --out usbip-connect-${{ github.sha }}.vsix
+
+      - name: Upload VSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: usbip-connect-${{ github.sha }}
+          path: usbip-connect-${{ github.sha }}.vsix
+          if-no-files-found: error
