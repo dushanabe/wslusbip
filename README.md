@@ -23,11 +23,19 @@
 2. [usbipd-win](https://github.com/dorssel/usbipd-win/releases)
 
 ### WSL Distro on Windows
-This extension is used within the vscode instance running in WSL. Please do make sure that wsl interop settings are enabled (These are unabled by default)
+This extension runs in VS Code's local extension host on Windows so that it can invoke `usbipd.exe` on the Windows host. It continues to run locally when the active workspace is opened in WSL or in a Dev Container; it does not need to be installed in the container.
+
+After installing or updating the extension, reload any already-open remote window so VS Code can apply the extension host placement.
 
 ### usbipd-win
-To access the `USB`, `serial`, `JTAG` devices which are from the local windows. Please follow installation process from [usbipd-win](https://github.com/dorssel/usbipd-win) to install usbip on your machine.
+To access local Windows `USB`, `serial`, and `JTAG` devices, follow the [usbipd-win installation instructions](https://github.com/dorssel/usbipd-win) to install usbipd on your Windows host.
 
-## Known Issues
-The first time a device is connect, an admin level terminal needs to be used to attach the device.
+## Administrator privileges
+An unbound device normally requires an administrator to bind it before the extension can attach it. With usbipd-win 4.2.0 or newer, an administrator can instead add an `AutoBind` policy for a hardware ID:
+
+```powershell
+usbipd policy add --effect allow --operation AutoBind --hardware-id 1CBE:00FD
+```
+
+Run the command once in an elevated terminal and replace `1CBE:00FD` with the device's `VID:PID`. Subsequent attach attempts can automatically bind matching devices without administrator privileges. Policies apply to unbound devices and do not support forced binding; see the official [usbipd-win policy documentation](https://github.com/dorssel/usbipd-win/wiki/New-design%3A-policies) for details.
 
