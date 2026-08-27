@@ -1,6 +1,7 @@
 # Change Log
 ## [Unreleased]
 - Run the extension on the local UI extension host so USB devices remain available from WSL and Dev Container workspaces.
+- Document how [usbipd-win 4.2.0+ policies](https://github.com/dorssel/usbipd-win/wiki/New-design%3A-policies), such as `usbipd policy add --effect allow --operation AutoBind --hardware-id 1CBE:00FD`, can avoid repeated administrator privileges when attaching matching devices.
 
 ## [0.4.0]
 - Added ability to set an absolute path to usbipd.exe in extension config.
