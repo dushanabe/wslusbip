@@ -1,4 +1,7 @@
 # Change Log
+## [Unreleased]
+- Run the extension on the local UI extension host so USB devices remain available from WSL and Dev Container workspaces.
+
 ## [0.4.0]
 - Added ability to set an absolute path to usbipd.exe in extension config.
 ## [0.3.0]

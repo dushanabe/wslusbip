@@ -23,10 +23,12 @@
 2. [usbipd-win](https://github.com/dorssel/usbipd-win/releases)
 
 ### WSL Distro on Windows
-This extension is used within the vscode instance running in WSL. Please do make sure that wsl interop settings are enabled (These are unabled by default)
+This extension runs in VS Code's local extension host on Windows so that it can invoke `usbipd.exe` on the Windows host. It continues to run locally when the active workspace is opened in WSL or in a Dev Container; it does not need to be installed in the container.
+
+After installing or updating the extension, reload any already-open remote window so VS Code can apply the extension host placement.
 
 ### usbipd-win
-To access the `USB`, `serial`, `JTAG` devices which are from the local windows. Please follow installation process from [usbipd-win](https://github.com/dorssel/usbipd-win) to install usbip on your machine.
+To access local Windows `USB`, `serial`, and `JTAG` devices, follow the [usbipd-win installation instructions](https://github.com/dorssel/usbipd-win) to install usbipd on your Windows host.
 
 ## Known Issues
 The first time a device is connect, an admin level terminal needs to be used to attach the device.
